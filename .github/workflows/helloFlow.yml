@@ -1,16 +1,11 @@
 name: Hello Flow
 
 on:
-  push:
-    branches: ["main"]
-
-  pull_request:
-    branches: ["main"]
-
-  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
 
 jobs:
-  build:
+  first-job:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,3 +14,4 @@ jobs:
 
       - name: Diga valeu
         run: echo "Valeu - bye!"
+        
